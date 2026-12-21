@@ -1,0 +1,23 @@
+import {test,expect} from "@playwright/test"
+test('Create Lead in Sales Force',async({page})=>{
+    await page.goto("https://login.salesforce.com/")
+    await page.locator('//a[@class="slds-button slds-button_brand slds-button_stretch gid-username-link gid-button"]').click()
+    await page.getByRole('textbox',{name:"username"}).fill("nbswethababuji.2aab05329c0d@agentforce.com")
+    await page.locator('//input[@id="Login"]').click()
+    await page.getByLabel('Password').fill("Swethakissan@12")
+    await page.locator('//input[@id="Login"]').click()
+    await page.waitForTimeout(90000)
+    await page.locator('.slds-r4').click()
+    await page.getByRole('button',{name:"View All Applications"}).click()
+    //await element.scrollIntoViewIfNeeded()
+    await page.locator('//p[@title="Manage your sales process with accounts, leads, opportunities, and more"]').click()
+    await page.locator('(//span[text()="Leads"])[1]').click()
+    await page.getByRole('button',{name:"New"}).click()
+    await page.locator('//label[text()="Salutation"]').click()
+    await page.getByRole('option',{name:"Mr.",exact:true}).click()
+    await page.getByPlaceholder('Last Name').fill("Venkat")
+    await page.getByRole('textbox',{name:"Company"}).fill("KCT")
+    await page.getByRole('button',{name:"Save"}).click()
+    await expect (page.locator('//slot[@name="primaryField"])[1]')).toHaveText("Lead")
+})
+    
